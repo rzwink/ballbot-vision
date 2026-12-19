@@ -1,0 +1,16 @@
+# models are downloaded, not committed
+*.hef
+models/
+# test data and results: large, generated (tools/ regenerates them)
+testdata/
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+venv/
+.venv/
+.pytest_cache/
+# runtime logs
+*.log

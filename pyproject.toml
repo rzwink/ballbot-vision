@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ballbot-vision"
+dynamic = ["version"]
+description = "Soccer-ball detection, tracking and ranging for ball-fetching robots: Raspberry Pi 5 + Hailo-8"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "ballbot-vision contributors" }]
+keywords = ["hailo", "raspberry-pi", "robotics", "soccer", "ball-tracking", "yolo", "computer-vision"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# OpenCV and HailoRT usually come from the OS on a Raspberry Pi:
+#   sudo apt install python3-opencv hailo-all
+# Install with the "opencv" extra if you need OpenCV from PyPI instead.
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+opencv = ["opencv-python>=4.8"]
+fast = ["PyTurboJPEG>=1.7,<2"]       # 2.x needs libjpeg-turbo 3, which Raspberry Pi OS doesn't have yet
+test = ["pytest>=7"]
+
+[project.scripts]
+ballbot-vision = "ballbot_vision.cli:main"
+
+[tool.hatch.version]
+path = "src/ballbot_vision/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/ballbot_vision", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ballbot_vision"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
